@@ -1,0 +1,21 @@
+name: Build Resource Pack
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Zip resource pack
+        run: zip -r trolk4-pack.zip pack.mcmeta assets/
+
+      - name: Upload Resource Pack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trolk4-pack
+          path: trolk4-pack.zip
